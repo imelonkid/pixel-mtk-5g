@@ -1,0 +1,21 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build & Release artifacts
+dist/
+build/
+*.zip
+*.img
+
+# Secrets & local data
+.env
+.env.*
+data/
+*.pem
+*.key
+*.log
