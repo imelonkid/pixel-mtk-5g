@@ -120,21 +120,6 @@ pixel-mtk-5g/
 
 ---
 
-## 原厂 `init_boot.img` 备份（免下 15 GB 全量 ROM）
-
-Pixel 11 原厂全量包超过 **15 GB**。为方便同版本机友免去下载十几 GB 压缩包的麻烦，仓库在 [`stock-images/`](stock-images/README.md) 归档了未修改的原版 `init_boot.img`（仅 8 MB）：
-
-| 机型 | 代号 | Build 号 | 原厂来源包 | SHA-256 | 下载 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Pixel 11 Pro | `grizzly` | `CD1A.261005.003`（Android 17，2026-10 国际版） | `grizzly-cd1a.261005.003-factory-7c6dad8a.zip` | `1dcb0bc0b4c9940e4505b2529d735cf6eb3d82f03ec3a0ca6ee572005f7fdc87` | [init_boot.img](stock-images/grizzly/CD1A.261005.003/init_boot.img) |
-
-> **防变砖注意事项（必看）**
-> - **必须一字不差匹配**：刷前务必用 `adb shell getprop ro.product.device && adb shell getprop ro.build.id` 核对设备代号与 Build 号。**严禁**用于 Pixel 11（`cubs`）、Pro XL（`kodiak`）、Fold（`yogi`）或带运营商后缀的版本（如 `.B1` 软银版），版本不匹配刷入会卡开机。
-> - **此文件为纯原厂未修补镜像**：请自行用官方 Magisk / KernelSU / APatch 修补后再 `fastboot flash init_boot` 刷入，并保留原版用于救砖恢复。
-> - **Root 状态下严禁回锁 Bootloader**：修改过启动镜像回锁会触发校验失败变砖。
-
----
-
 ## 致谢
 
 衷心感谢以下开源项目与社区开发者对 Pixel 生态的探索与贡献：
