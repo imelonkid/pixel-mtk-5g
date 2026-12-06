@@ -16,7 +16,7 @@ MODDIR=${0%/*}
 LOG_FILE="$MODDIR/log.txt"
 LOCK_FILE="$MODDIR/service.lock"
 CFG_DIR="/data/user_de/0/com.android.phone/files"
-MARKER_VERSION="V1"
+MARKER_VERSION="V2"
 MARKER_START="<!--PIXEL_MTK_5G_START:${MARKER_VERSION}-->"
 MARKER_END="<!--PIXEL_MTK_5G_END-->"
 
@@ -57,6 +57,7 @@ ${MARKER_START}
 <boolean name="carrier_volte_available_bool" value="true" />
 <boolean name="editable_enhanced_4g_lte_bool" value="true" />
 <boolean name="hide_enhanced_4g_lte_bool" value="false" />
+<boolean name="carrier_supports_ss_over_ut_bool" value="true" />
 <int-array name="carrier_nr_availabilities_int_array" num="2"><item value="1" /><item value="2" /></int-array>
 ${MARKER_END}
 EOF

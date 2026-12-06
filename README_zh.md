@@ -88,10 +88,11 @@ pixel-mtk-5g/
 ### 最小纯净 `CarrierConfig` 注入键集
 
 ```xml
-<!--PIXEL_MTK_5G_START-->
+<!--PIXEL_MTK_5G_START:V2-->
 <boolean name="carrier_volte_available_bool" value="true" />
 <boolean name="editable_enhanced_4g_lte_bool" value="true" />
 <boolean name="hide_enhanced_4g_lte_bool" value="false" />
+<boolean name="carrier_supports_ss_over_ut_bool" value="true" />
 <int-array name="carrier_nr_availabilities_int_array" num="2">
   <item value="1" /><item value="2" />
 </int-array>
