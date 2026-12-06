@@ -1,0 +1,105 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify POSIX shell syntax
+        run: |
+          sh -n customize.sh
+          sh -n service.sh
+          sh -n uninstall.sh
+          sh -n META-INF/com/google/android/update-binary
+          bash -n build.sh
+
+      - name: Verify awk XML injection & uninstall roundtrip
+        run: |
+          python3 - <<'PY'
+          import subprocess, tempfile, os
+          with tempfile.TemporaryDirectory() as d:
+              xml = os.path.join(d, "carrierconfig-test.xml")
+              blk = os.path.join(d, "blk.xml")
+              with open(xml, "w") as f:
+                  f.write('<?xml version="1.0"?>\n<carrier_config>\n<bundle>\n<boolean name="foo" value="true" />\n</bundle>\n</carrier_config>\n')
+              with open(blk, "w") as f:
+                  f.write('<!--PIXEL_MTK_5G_START:V2-->\n<boolean name="carrier_volte_available_bool" value="true" />\n<boolean name="carrier_supports_ss_over_ut_bool" value="true" />\n<!--PIXEL_MTK_5G_END-->\n')
+              inject = subprocess.check_output([
+                  "awk", "-v", f"blockfile={blk}",
+                  'BEGIN { while ((getline line < blockfile) > 0) blk = blk line "\\n"; close(blockfile) } '
+                  '/<!--PIXEL_MTK_5G_START/ { skip = 1; next } '
+                  '/<!--PIXEL_MTK_5G_END-->/ { skip = 0; next } '
+                  'skip { next } '
+                  '/<\\/bundle>/ && !done { printf "%s", blk; done = 1 } '
+                  '{ print }',
+                  xml
+              ], text=True)
+              with open(xml, "w") as f:
+                  f.write(inject)
+              clean = subprocess.check_output([
+                  "awk",
+                  '/<!--PIXEL_MTK_5G_START/ { skip = 1; next } '
+                  '/<!--PIXEL_MTK_5G_END-->/ { skip = 0; next } '
+                  'skip { next } '
+                  '{ print }',
+                  xml
+              ], text=True)
+              assert "carrier_volte_available_bool" in inject
+              assert "carrier_supports_ss_over_ut_bool" in inject
+              assert "</bundle>" in inject
+              assert "carrier_volte_available_bool" not in clean
+              assert '<boolean name="foo" value="true" />' in clean
+              assert "</bundle>" in clean
+              print("ROUNDTRIP_TEST: PASS")
+          PY
+
+      - name: Sync version from tag (if tag release)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          sed -i "s/^version=.*/version=${TAG}/" module.prop
+          echo "Packaged version set to: ${TAG}"
+          cat module.prop
+
+      - name: Build module zip
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          cd dist
+          sha256sum pixel-mtk-5g-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixel-mtk-5g-zip
+          path: |
+            dist/pixel-mtk-5g-*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_FILE="dist/pixel-mtk-5g-${TAG}.zip"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ZIP_FILE}" dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "${TAG}" "${ZIP_FILE}" dist/SHA256SUMS.txt \
+              --title "${TAG}" \
+              --generate-notes
+          fi

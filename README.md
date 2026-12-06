@@ -114,11 +114,24 @@ pixel-mtk-5g/
 
 ## Installation
 
-> **Note**: This project is currently in active development. Release `.zip` packages will be published under [GitHub Releases](../../releases) once `v1.0.0` passes full regression testing.
-
-1. Download `pixel-mtk-5g-vX.Y.Z.zip` from Releases.
+1. Download `pixel-mtk-5g-vX.Y.Z.zip` from [GitHub Releases](../../releases) (automatically built & published via GitHub Actions on every `v*` tag).
 2. Flash via **Magisk** / **KernelSU** / **APatch** → Modules → Install from storage.
 3. Reboot your device and enable **4G Calling / VoLTE** and **5G** under *Settings → Network & internet → SIMs*.
+
+---
+
+## Stock `init_boot.img` Archive (Save 15 GB Download)
+
+Pixel 11 factory images exceed **15 GB**. To save you from downloading the entire factory ROM just to extract an 8 MB `init_boot.img`, unmodified stock `init_boot.img` backups are archived under [`stock-images/`](stock-images/README.md):
+
+| Device | Codename | Build ID | Source Factory Image | SHA-256 | Download |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Pixel 11 Pro | `grizzly` | `CD1A.261005.003` (Android 17, Oct 2026 Global) | `grizzly-cd1a.261005.003-factory-7c6dad8a.zip` | `1dcb0bc0b4c9940e4505b2529d735cf6eb3d82f03ec3a0ca6ee572005f7fdc87` | [init_boot.img](stock-images/grizzly/CD1A.261005.003/init_boot.img) |
+
+> **Important Warnings**
+> - **Exact match only**: Verify your phone via `adb shell getprop ro.product.device && adb shell getprop ro.build.id`. Do **NOT** flash this on Pixel 11 (`cubs`), Pro XL (`kodiak`), Fold (`yogi`), or carrier builds with suffixes (e.g. `.B1`). Mismatched `init_boot.img` causes bootloops.
+> - **Unpatched stock file**: Patch it yourself with official Magisk / KernelSU / APatch, and keep the original stock file for `fastboot flash init_boot init_boot.img` recovery.
+> - **Never relock bootloader while rooted**: Relocking with a patched `init_boot` will brick the device.
 
 ---
 
