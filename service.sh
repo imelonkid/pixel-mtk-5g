@@ -120,14 +120,21 @@ done
 rm -f "$CFG_BLOCK"
 log "Summary: total=$TOTAL, patched=$PATCHED, already_patched=$SKIPPED"
 
-# 3. Reload telephony ONLY if at least one new SIM file was modified
+# 3. Reload telephony & IMS stack ONLY if at least one new SIM file was modified
+#    Note: com.android.imsstack must also be restarted alongside com.android.phone,
+#    otherwise ImsSmsImpl.mSmsTL stays null until the next reboot.
 if [ "$PATCHED" -gt 0 ]; then
     PHONE_PID=$(pidof com.android.phone)
+    IMS_PID=$(pidof com.android.imsstack)
     if [ -n "$PHONE_PID" ]; then
         log "New SIM config injected; reloading com.android.phone (pid=$PHONE_PID)"
         kill "$PHONE_PID" 2>/dev/null
     else
         log "com.android.phone not running yet; will pick up config on start."
+    fi
+    if [ -n "$IMS_PID" ]; then
+        log "Reloading com.android.imsstack (pid=$IMS_PID) so IMS SMS transport re-initializes"
+        kill "$IMS_PID" 2>/dev/null
     fi
 else
     log "No new SIM files needed patching; skipping telephony reload."

@@ -105,7 +105,8 @@ pixel-mtk-5g/
 - [x] 完成 Pixel 11 Pro（`grizzly` / Android 17）联通与移动双卡真机验证
 - [x] 完成联发科基带 5G 短信异常与按卡 `carrierconfig-*.xml` 机制的根因定位
 - [x] 编写 `service.sh`、`customize.sh`、`uninstall.sh`、`module.prop` 与 `build.sh`
-- [ ] 在 Android 17 上完成全新安装、换卡自动补注、OTA 升级保留与干净卸载全量回归测试
+- [x] 真机回归测试 —— **中国移动**（Pixel 11 Pro `grizzly` / Android 17）：5G SA、VoLTE 呼入/呼出、5G 收发短信全部通过
+- [ ] 真机回归测试 —— **中国联通**、换卡自动补注与干净卸载
 - [ ] 发布首个 `v1.0.0` 正式版 Release 压缩包
 
 ---

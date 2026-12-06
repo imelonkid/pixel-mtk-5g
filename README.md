@@ -105,7 +105,8 @@ pixel-mtk-5g/
 - [x] Real-device verification on Pixel 11 Pro (`grizzly`, Android 17) with China Unicom & China Mobile
 - [x] Root-cause analysis of MediaTek modem 5G SMS & per-SIM `carrierconfig-*.xml` behavior
 - [x] Implement `service.sh`, `customize.sh`, `uninstall.sh`, `module.prop`, and `build.sh`
-- [ ] Verify clean install, SIM hot-swap auto-patching, OTA persistence, and clean uninstall on Android 17
+- [x] Real-device verification — **China Mobile** on Pixel 11 Pro (`grizzly`, Android 17): 5G SA + VoLTE incoming/outgoing calls + 5G SMS send/receive all passed
+- [ ] Real-device verification — **China Unicom** & SIM hot-swap auto-patching / clean uninstall
 - [ ] Publish first `v1.0.0` release zip
 
 ---
