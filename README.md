@@ -4,7 +4,7 @@
 
 **A clean, minimal Magisk / KernelSU / APatch module to unlock 5G (SA+NSA) & VoLTE on MediaTek-based Google Pixel 11+ devices.**
 
-[![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-amber?style=flat-square)](#roadmap)
+[![Status](https://img.shields.io/badge/Status-Verified%20on%20Pixel%2011%20Pro-4ade80?style=flat-square)](#roadmap)
 [![Devices](https://img.shields.io/badge/Pixel-11%20Series%20(MediaTek)-4285F4?style=flat-square&logo=google&logoColor=white)](#supported-devices)
 [![Android](https://img.shields.io/badge/Android-17%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#supported-devices)
 [![Root](https://img.shields.io/badge/Root-Magisk%20%7C%20KernelSU%20%7C%20APatch-00AF9C?style=flat-square)](#installation)
@@ -107,7 +107,7 @@ pixel-mtk-5g/
 - [x] Root-cause analysis of MediaTek modem 5G SMS & per-SIM `carrierconfig-*.xml` behavior
 - [x] Implement `service.sh`, `customize.sh`, `uninstall.sh`, `module.prop`, and `build.sh`
 - [x] Real-device verification — **China Mobile** on Pixel 11 Pro (`grizzly`, Android 17): 5G SA + VoLTE incoming/outgoing calls + 5G SMS send/receive all passed
-- [x] Real-device verification — **China Unicom** on Pixel 11 Pro (`grizzly`, Android 17): first-boot auto-patching + `com.android.imsstack` reload + 5G + bidirectional SMS passed
+- [x] Real-device verification — **China Unicom** on Pixel 11 Pro (`grizzly`, Android 17): first-boot auto-patching + `com.android.imsstack` reload + 5G SA + VoLTE incoming/outgoing calls + bidirectional SMS all passed
 - [ ] Publish first `v1.0.0` release zip
 
 ---

@@ -4,7 +4,7 @@
 
 **专为联发科基带新款 Google Pixel 11+ 打造的纯净、极简 5G（SA+NSA）与 VoLTE 解锁模块（支持 Magisk / KernelSU / APatch）。**
 
-[![状态](https://img.shields.io/badge/Status-开发中-amber?style=flat-square)](#开发路线图)
+[![状态](https://img.shields.io/badge/Status-Pixel%2011%20Pro%20实测通过-4ade80?style=flat-square)](#开发路线图)
 [![机型](https://img.shields.io/badge/Pixel-11%20系列%20(MediaTek)-4285F4?style=flat-square&logo=google&logoColor=white)](#支持机型)
 [![系统](https://img.shields.io/badge/Android-17%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#支持机型)
 [![Root](https://img.shields.io/badge/Root-Magisk%20%7C%20KernelSU%20%7C%20APatch-00AF9C?style=flat-square)](#安装方式)
@@ -107,7 +107,7 @@ pixel-mtk-5g/
 - [x] 完成联发科基带 5G 短信异常与按卡 `carrierconfig-*.xml` 机制的根因定位
 - [x] 编写 `service.sh`、`customize.sh`、`uninstall.sh`、`module.prop` 与 `build.sh`
 - [x] 真机回归测试 —— **中国移动**（Pixel 11 Pro `grizzly` / Android 17）：5G SA、VoLTE 呼入/呼出、5G 收发短信全部通过
-- [x] 真机回归测试 —— **中国联通**（Pixel 11 Pro `grizzly` / Android 17）：新卡首次开机自动补注、`com.android.imsstack` 同步重载、5G 与双向短信全部通过
+- [x] 真机回归测试 —— **中国联通**（Pixel 11 Pro `grizzly` / Android 17）：新卡首次开机自动补注、`com.android.imsstack` 同步重载、5G SA、VoLTE 呼入/呼出与双向短信全部通过
 - [ ] 发布首个 `v1.0.0` 正式版 Release 压缩包
 
 ---
