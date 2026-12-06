@@ -2,5 +2,5 @@ id=pixel_mtk_5g
 name=Pixel MTK 5G & VoLTE (Clean)
 version=v1.0.0
 versionCode=10000
-author=pixel-mtk-5g
+author=melonkid
 description=Clean, zero-system.prop AOSP CarrierConfig 5G (SA+NSA) & VoLTE unlocker for MediaTek-based Google Pixel 11+ devices.
