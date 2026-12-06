@@ -108,7 +108,7 @@ pixel-mtk-5g/
 - [x] 编写 `service.sh`、`customize.sh`、`uninstall.sh`、`module.prop` 与 `build.sh`
 - [x] 真机回归测试 —— **中国移动**（Pixel 11 Pro `grizzly` / Android 17）：5G SA、VoLTE 呼入/呼出、5G 收发短信全部通过
 - [x] 真机回归测试 —— **中国联通**（Pixel 11 Pro `grizzly` / Android 17）：新卡首次开机自动补注、`com.android.imsstack` 同步重载、5G SA、VoLTE 呼入/呼出与双向短信全部通过
-- [ ] 发布首个 `v1.0.0` 正式版 Release 压缩包
+- [x] 发布首个 `v1.0.0` 正式版 Release 压缩包
 
 ---
 

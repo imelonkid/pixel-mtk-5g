@@ -108,7 +108,7 @@ pixel-mtk-5g/
 - [x] Implement `service.sh`, `customize.sh`, `uninstall.sh`, `module.prop`, and `build.sh`
 - [x] Real-device verification — **China Mobile** on Pixel 11 Pro (`grizzly`, Android 17): 5G SA + VoLTE incoming/outgoing calls + 5G SMS send/receive all passed
 - [x] Real-device verification — **China Unicom** on Pixel 11 Pro (`grizzly`, Android 17): first-boot auto-patching + `com.android.imsstack` reload + 5G SA + VoLTE incoming/outgoing calls + bidirectional SMS all passed
-- [ ] Publish first `v1.0.0` release zip
+- [x] Publish first `v1.0.0` release zip
 
 ---
 
